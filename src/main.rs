@@ -1,4 +1,5 @@
 use trpl::{Either, Html};
+use std::time::Duration;
 
 fn main() {
     let args: Vec<String> = std::env::args().collect();
@@ -17,6 +18,20 @@ fn main() {
         match maybe_title {
             Some(title) => println!("Its page title was: '{title}'"),
             None => println!("It had no title."),
+        }
+    });
+
+    trpl::block_on(async {
+        trpl::spawn_task(async {
+            for i in 1..10 {
+                println!("hi number {i} from the first task!");
+                trpl::sleep(Duration::from_millis(500)).await;
+            }
+        });
+        
+        for i in 1..5 {
+            println!("hi number {i} from the second task!");
+            trpl::sleep(Duration::from_millis(500)).await;
         }
     })
 }
